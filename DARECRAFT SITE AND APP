@@ -1,0 +1,1376 @@
+# DARECRAFT - Complete Website Code
+
+## Overview
+DARECRAFT is a modern React + TypeScript web application for on-demand technical services that connects clients with nearby professionals like electricians, plumbers, masons, architects, and other skilled workers.
+
+## Features
+- 🎨 Clean white theme with animated DARECRAFT logo
+- 📍 Location-based job matching (within 10 units)
+- 👥 Separate dashboards for clients and professionals  
+- ⚡ Real-time job updates
+- 🎯 Status tracking (open/accepted)
+- ✨ Smooth animations using Motion (Framer Motion)
+- 📱 Responsive design
+
+---
+
+## Project Structure
+
+```
+darecraft/
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   │   └── ui/          # UI components (shadcn/ui)
+│   │   ├── context/
+│   │   │   └── AppContext.tsx
+│   │   ├── pages/
+│   │   │   ├── Home.tsx
+│   │   │   ├── SignUp.tsx
+│   │   │   ├── Login.tsx
+│   │   │   ├── ClientDashboard.tsx
+│   │   │   └── ProDashboard.tsx
+│   │   ├── App.tsx
+│   │   ├── routes.ts
+│   │   └── types.ts
+│   └── styles/
+│       ├── index.css
+│       ├── tailwind.css
+│       ├── theme.css
+│       └── fonts.css
+├── package.json
+└── vite.config.ts
+```
+
+---
+
+## Core Files
+
+### 1. package.json
+
+\`\`\`json
+{
+  "name": "@figma/my-make-file",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/icons-material": "7.3.5",
+    "@mui/material": "7.3.5",
+    "@popperjs/core": "2.11.8",
+    "@radix-ui/react-accordion": "1.2.3",
+    "@radix-ui/react-alert-dialog": "1.1.6",
+    "@radix-ui/react-aspect-ratio": "1.1.2",
+    "@radix-ui/react-avatar": "1.1.3",
+    "@radix-ui/react-checkbox": "1.1.4",
+    "@radix-ui/react-collapsible": "1.1.3",
+    "@radix-ui/react-context-menu": "2.2.6",
+    "@radix-ui/react-dialog": "1.1.6",
+    "@radix-ui/react-dropdown-menu": "2.1.6",
+    "@radix-ui/react-hover-card": "1.1.6",
+    "@radix-ui/react-label": "2.1.2",
+    "@radix-ui/react-menubar": "1.1.6",
+    "@radix-ui/react-navigation-menu": "1.2.5",
+    "@radix-ui/react-popover": "1.1.6",
+    "@radix-ui/react-progress": "1.1.2",
+    "@radix-ui/react-radio-group": "1.2.3",
+    "@radix-ui/react-scroll-area": "1.2.3",
+    "@radix-ui/react-select": "2.1.6",
+    "@radix-ui/react-separator": "1.1.2",
+    "@radix-ui/react-slider": "1.2.3",
+    "@radix-ui/react-slot": "1.1.2",
+    "@radix-ui/react-switch": "1.1.3",
+    "@radix-ui/react-tabs": "1.1.3",
+    "@radix-ui/react-toggle-group": "1.1.2",
+    "@radix-ui/react-toggle": "1.1.2",
+    "@radix-ui/react-tooltip": "1.1.8",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "date-fns": "3.6.0",
+    "embla-carousel-react": "8.6.0",
+    "input-otp": "1.4.2",
+    "lucide-react": "0.487.0",
+    "motion": "12.23.24",
+    "next-themes": "0.4.6",
+    "react-day-picker": "8.10.1",
+    "react-dnd": "16.0.1",
+    "react-dnd-html5-backend": "16.0.1",
+    "react-hook-form": "7.55.0",
+    "react-popper": "2.3.0",
+    "react-resizable-panels": "2.1.7",
+    "react-responsive-masonry": "2.7.1",
+    "react-router": "7.13.0",
+    "react-slick": "0.31.0",
+    "recharts": "2.15.2",
+    "sonner": "2.0.3",
+    "tailwind-merge": "3.2.0",
+    "tw-animate-css": "1.3.8",
+    "vaul": "1.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.12",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.1.12",
+    "vite": "6.3.5"
+  },
+  "peerDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
+\`\`\`
+
+---
+
+### 2. vite.config.ts
+
+\`\`\`typescript
+import { defineConfig } from 'vite'
+import path from 'path'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+  assetsInclude: ['**/*.svg', '**/*.csv'],
+})
+\`\`\`
+
+---
+
+### 3. src/app/App.tsx
+
+\`\`\`typescript
+import { RouterProvider } from 'react-router';
+import { router } from './routes';
+import { AppProvider } from './context/AppContext';
+import { Toaster } from './components/ui/sonner';
+
+export default function App() {
+  return (
+    <AppProvider>
+      <RouterProvider router={router} />
+      <Toaster />
+    </AppProvider>
+  );
+}
+\`\`\`
+
+---
+
+### 4. src/app/routes.ts
+
+\`\`\`typescript
+import { createBrowserRouter } from 'react-router';
+import Home from './pages/Home';
+import SignUp from './pages/SignUp';
+import Login from './pages/Login';
+import ClientDashboard from './pages/ClientDashboard';
+import ProDashboard from './pages/ProDashboard';
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    Component: Home,
+  },
+  {
+    path: '/signup',
+    Component: SignUp,
+  },
+  {
+    path: '/login',
+    Component: Login,
+  },
+  {
+    path: '/client-dashboard',
+    Component: ClientDashboard,
+  },
+  {
+    path: '/pro-dashboard',
+    Component: ProDashboard,
+  },
+]);
+\`\`\`
+
+---
+
+### 5. src/app/types.ts
+
+\`\`\`typescript
+export type UserType = 'client' | 'pro';
+
+export type Category = 
+  | 'electrician' 
+  | 'plumber' 
+  | 'mason' 
+  | 'architect' 
+  | 'interior_designer' 
+  | 'gypsum_fitter' 
+  | 'painter' 
+  | 'mechanic' 
+  | 'other';
+
+export type JobType = 'short-term' | 'contract';
+
+export type JobStatus = 'open' | 'accepted';
+
+export interface Location {
+  lat: number;
+  lon: number;
+}
+
+export interface User {
+  id: number;
+  type: UserType;
+  name: string;
+  location: Location;
+  category?: Category; // Only for professionals
+}
+
+export interface Job {
+  id: number;
+  clientId: number;
+  category: Category;
+  description: string;
+  type: JobType;
+  location: Location;
+  status: JobStatus;
+  proId?: number;
+  clientName?: string;
+}
+
+export const CATEGORIES: Category[] = [
+  'electrician',
+  'plumber',
+  'mason',
+  'architect',
+  'interior_designer',
+  'gypsum_fitter',
+  'painter',
+  'mechanic',
+  'other'
+];
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  electrician: 'Electrician',
+  plumber: 'Plumber',
+  mason: 'Mason',
+  architect: 'Architect',
+  interior_designer: 'Interior Designer',
+  gypsum_fitter: 'Gypsum Fitter',
+  painter: 'Painter',
+  mechanic: 'Mechanic',
+  other: 'Other'
+};
+\`\`\`
+
+---
+
+### 6. src/app/context/AppContext.tsx
+
+\`\`\`typescript
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { User, Job, Category, JobType, Location } from '../types';
+
+interface AppContextType {
+  users: Map<number, User>;
+  jobs: Map<number, Job>;
+  currentUser: User | null;
+  nextUserId: number;
+  nextJobId: number;
+  signUp: (name: string, type: 'client' | 'pro', location: Location, category?: Category) => number;
+  login: (userId: number) => boolean;
+  logout: () => void;
+  postJob: (category: Category, description: string, type: JobType, location: Location) => number;
+  getNearbyJobs: (userId: number) => (Job & { distance: number })[];
+  acceptJob: (userId: number, jobId: number) => boolean;
+  getClientJobs: (clientId: number) => Job[];
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+// Calculate distance between two locations
+function distance(loc1: Location, loc2: Location): number {
+  return Math.abs(loc1.lat - loc2.lat) + Math.abs(loc1.lon - loc2.lon);
+}
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [users, setUsers] = useState<Map<number, User>>(new Map());
+  const [jobs, setJobs] = useState<Map<number, Job>>(new Map());
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [nextUserId, setNextUserId] = useState(1);
+  const [nextJobId, setNextJobId] = useState(1);
+
+  const signUp = (name: string, type: 'client' | 'pro', location: Location, category?: Category): number => {
+    const userId = nextUserId;
+    const newUser: User = {
+      id: userId,
+      type,
+      name,
+      location,
+      category: type === 'pro' ? category : undefined
+    };
+    
+    setUsers(prev => new Map(prev).set(userId, newUser));
+    setNextUserId(prev => prev + 1);
+    setCurrentUser(newUser);
+    
+    return userId;
+  };
+
+  const login = (userId: number): boolean => {
+    const user = users.get(userId);
+    if (user) {
+      setCurrentUser(user);
+      return true;
+    }
+    return false;
+  };
+
+  const logout = () => {
+    setCurrentUser(null);
+  };
+
+  const postJob = (category: Category, description: string, type: JobType, location: Location): number => {
+    if (!currentUser || currentUser.type !== 'client') {
+      throw new Error('Only clients can post jobs');
+    }
+
+    const jobId = nextJobId;
+    const newJob: Job = {
+      id: jobId,
+      clientId: currentUser.id,
+      category,
+      description,
+      type,
+      location,
+      status: 'open',
+      clientName: currentUser.name
+    };
+
+    setJobs(prev => new Map(prev).set(jobId, newJob));
+    setNextJobId(prev => prev + 1);
+
+    return jobId;
+  };
+
+  const getNearbyJobs = (userId: number): (Job & { distance: number })[] => {
+    const user = users.get(userId);
+    if (!user || user.type !== 'pro' || !user.category) {
+      return [];
+    }
+
+    const nearbyJobs: (Job & { distance: number })[] = [];
+    
+    jobs.forEach(job => {
+      if (job.status === 'open' && job.category === user.category) {
+        const dist = distance(user.location, job.location);
+        if (dist < 10) { // Within 10 units
+          nearbyJobs.push({ ...job, distance: dist });
+        }
+      }
+    });
+
+    // Sort by distance
+    return nearbyJobs.sort((a, b) => a.distance - b.distance);
+  };
+
+  const acceptJob = (userId: number, jobId: number): boolean => {
+    const user = users.get(userId);
+    const job = jobs.get(jobId);
+
+    if (!user || user.type !== 'pro' || !job || job.status !== 'open') {
+      return false;
+    }
+
+    if (job.category !== user.category) {
+      return false;
+    }
+
+    const updatedJob = { ...job, status: 'accepted' as const, proId: userId };
+    setJobs(prev => new Map(prev).set(jobId, updatedJob));
+
+    return true;
+  };
+
+  const getClientJobs = (clientId: number): Job[] => {
+    const clientJobs: Job[] = [];
+    jobs.forEach(job => {
+      if (job.clientId === clientId) {
+        // Get pro name if job is accepted
+        if (job.proId) {
+          const pro = users.get(job.proId);
+          clientJobs.push({ ...job, clientName: pro?.name });
+        } else {
+          clientJobs.push(job);
+        }
+      }
+    });
+    return clientJobs;
+  };
+
+  return (
+    <AppContext.Provider
+      value={{
+        users,
+        jobs,
+        currentUser,
+        nextUserId,
+        nextJobId,
+        signUp,
+        login,
+        logout,
+        postJob,
+        getNearbyJobs,
+        acceptJob,
+        getClientJobs
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export function useApp() {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error('useApp must be used within an AppProvider');
+  }
+  return context;
+}
+\`\`\`
+
+---
+
+### 7. src/app/pages/Home.tsx
+
+\`\`\`typescript
+import { Link } from 'react-router';
+import { Wrench, Users, MapPin, Zap, Hammer, Drill, Paintbrush, Ruler, Scissors, SprayCan } from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { motion } from 'motion/react';
+import logo from 'figma:asset/252baa504a1afb09f65f46be14eff55c3fc38833.png';
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white relative overflow-hidden">
+      {/* Floating background tools */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute top-20 left-10 text-slate-200/40"
+          animate={{
+            y: [0, -30, 0],
+            rotate: [0, 15, 0],
+          }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        >
+          <Hammer className="w-24 h-24" />
+        </motion.div>
+        
+        <motion.div
+          className="absolute top-40 right-20 text-slate-200/40"
+          animate={{
+            y: [0, 40, 0],
+            rotate: [0, -20, 0],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        >
+          <Drill className="w-32 h-32" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-40 left-1/4 text-slate-200/40"
+          animate={{
+            y: [0, -25, 0],
+            x: [0, 15, 0],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2
+          }}
+        >
+          <Paintbrush className="w-28 h-28" />
+        </motion.div>
+
+        <motion.div
+          className="absolute top-1/3 right-1/4 text-slate-200/40"
+          animate={{
+            y: [0, 35, 0],
+            rotate: [0, 10, -10, 0],
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1.5
+          }}
+        >
+          <Ruler className="w-20 h-20" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-20 right-40 text-slate-200/40"
+          animate={{
+            y: [0, -40, 0],
+            x: [0, -20, 0],
+          }}
+          transition={{
+            duration: 7.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 0.5
+          }}
+        >
+          <SprayCan className="w-26 h-26" />
+        </motion.div>
+
+        <motion.div
+          className="absolute top-60 left-1/3 text-slate-200/40"
+          animate={{
+            y: [0, 30, 0],
+            rotate: [0, -15, 0],
+          }}
+          transition={{
+            duration: 8.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2.5
+          }}
+        >
+          <Wrench className="w-22 h-22" />
+        </motion.div>
+      </div>
+
+      {/* Hero Section */}
+      <div className="container mx-auto px-4 py-16 relative z-10">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-col items-center"
+          >
+            {/* Animated Logo */}
+            <motion.img 
+              src={logo} 
+              alt="DARECRAFT Logo" 
+              className="w-48 h-48 mb-6"
+              animate={{ 
+                rotate: [0, 360],
+                scale: [1, 1.05, 1]
+              }}
+              transition={{ 
+                rotate: {
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                },
+                scale: {
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }
+              }}
+              whileHover={{ 
+                scale: 1.15,
+                rotate: 360,
+                transition: { duration: 0.6 }
+              }}
+            />
+            <div className="w-24 h-1 bg-slate-900 mx-auto mb-6 rounded-full"></div>
+          </motion.div>
+          
+          <motion.p 
+            className="text-2xl text-slate-600 mb-8 font-light"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Elevate Your Projects with Master Craftsmen
+          </motion.p>
+          
+          <motion.div 
+            className="flex gap-4 justify-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <Link to="/signup">
+              <Button size="lg" className="px-8 bg-slate-900 hover:bg-slate-800 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+                Get Started
+              </Button>
+            </Link>
+            <Link to="/login">
+              <Button size="lg" variant="outline" className="px-8 border-slate-300 text-slate-900 hover:bg-slate-100">
+                Login
+              </Button>
+            </Link>
+          </motion.div>
+        </motion.div>
+
+        {/* Features */}
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8 mb-16"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+        >
+          {[
+            { icon: MapPin, title: "Location-Based Matching", desc: "Find master craftsmen near you for exceptional service", delay: 0 },
+            { icon: Zap, title: "Instant Connections", desc: "Post a project and connect with available experts instantly", delay: 0.1 },
+            { icon: Users, title: "Elite Professionals", desc: "Work with verified artisans and technical masters", delay: 0.2 }
+          ].map((feature, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 + feature.delay }}
+              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+            >
+              <Card className="bg-white border-slate-200 hover:border-slate-300 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <CardHeader>
+                  <motion.div
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <feature.icon className="w-12 h-12 text-slate-700 mb-4" />
+                  </motion.div>
+                  <CardTitle className="text-slate-900">{feature.title}</CardTitle>
+                  <CardDescription className="text-slate-600">
+                    {feature.desc}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Services */}
+        <motion.div 
+          className="bg-slate-50 rounded-2xl shadow-xl p-8 border border-slate-200"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">
+            Artisan Services
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { icon: '⚡', name: 'Electrician', color: 'from-yellow-400 to-orange-400' },
+              { icon: '🚰', name: 'Plumber', color: 'from-blue-400 to-cyan-400' },
+              { icon: '🧱', name: 'Mason', color: 'from-red-400 to-orange-400' },
+              { icon: '📐', name: 'Architect', color: 'from-purple-400 to-pink-400' },
+              { icon: '🎨', name: 'Interior Designer', color: 'from-pink-400 to-rose-400' },
+              { icon: '🏗️', name: 'Gypsum Fitter', color: 'from-gray-400 to-slate-400' },
+              { icon: '🖌️', name: 'Painter', color: 'from-green-400 to-emerald-400' },
+              { icon: '🔧', name: 'Mechanic', color: 'from-indigo-400 to-blue-400' }
+            ].map((service, index) => (
+              <motion.div
+                key={service.name}
+                className="group relative"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
+                whileHover={{ scale: 1.1, y: -10 }}
+              >
+                <div className="flex flex-col items-center p-6 bg-white border border-slate-200 rounded-xl hover:border-slate-300 transition-all duration-300 shadow-md hover:shadow-xl">
+                  <motion.span 
+                    className="text-5xl mb-3"
+                    animate={{ 
+                      rotate: [0, 10, -10, 0],
+                      scale: [1, 1.1, 1]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      delay: index * 0.3
+                    }}
+                  >
+                    {service.icon}
+                  </motion.span>
+                  <span className={\`text-sm font-semibold bg-gradient-to-r \${service.color} bg-clip-text text-transparent\`}>
+                    {service.name}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* How It Works */}
+        <motion.div 
+          className="mt-16"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.4 }}
+        >
+          <h2 className="text-4xl font-bold text-center mb-12 text-slate-900">
+            How It Works
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="bg-white border-slate-200 shadow-xl hover:shadow-2xl transition-shadow">
+                <CardHeader>
+                  <CardTitle className="text-3xl text-slate-900">For Clients</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {[
+                    { num: 1, title: "Sign Up", desc: "Create an account as a client" },
+                    { num: 2, title: "Post a Project", desc: "Describe your vision and location" },
+                    { num: 3, title: "Get Matched", desc: "Connect with elite craftsmen nearby" }
+                  ].map((step) => (
+                    <motion.div 
+                      key={step.num}
+                      className="flex gap-4"
+                      whileHover={{ x: 10 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="flex-shrink-0 w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold shadow-lg">
+                        {step.num}
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-900 text-lg">{step.title}</h4>
+                        <p className="text-slate-600">{step.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="bg-white border-slate-200 shadow-xl hover:shadow-2xl transition-shadow">
+                <CardHeader>
+                  <CardTitle className="text-3xl text-slate-900">For Professionals</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {[
+                    { num: 1, title: "Sign Up", desc: "Register with your specialty" },
+                    { num: 2, title: "Browse Projects", desc: "See premium jobs in your area" },
+                    { num: 3, title: "Accept & Excel", desc: "Accept projects and showcase your craft" }
+                  ].map((step) => (
+                    <motion.div 
+                      key={step.num}
+                      className="flex gap-4"
+                      whileHover={{ x: 10 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="flex-shrink-0 w-10 h-10 bg-slate-900 text-white rounded-full flex items-center justify-center font-bold shadow-lg">
+                        {step.num}
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-900 text-lg">{step.title}</h4>
+                        <p className="text-slate-600">{step.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+\`\`\`
+
+---
+
+### 8. src/app/pages/SignUp.tsx
+
+\`\`\`typescript
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router';
+import { useApp } from '../context/AppContext';
+import { CATEGORIES, CATEGORY_LABELS, Category } from '../types';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { RadioGroup, RadioGroupItem } from '../components/ui/radio-group';
+import { toast } from 'sonner';
+import { motion } from 'motion/react';
+import logo from 'figma:asset/252baa504a1afb09f65f46be14eff55c3fc38833.png';
+
+export default function SignUp() {
+  const navigate = useNavigate();
+  const { signUp } = useApp();
+  const [name, setName] = useState('');
+  const [userType, setUserType] = useState<'client' | 'pro'>('client');
+  const [category, setCategory] = useState<Category>('electrician');
+  const [latitude, setLatitude] = useState('');
+  const [longitude, setLongitude] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!name.trim()) {
+      toast.error('Please enter your name');
+      return;
+    }
+
+    const lat = parseFloat(latitude);
+    const lon = parseFloat(longitude);
+
+    if (isNaN(lat) || isNaN(lon)) {
+      toast.error('Please enter valid coordinates');
+      return;
+    }
+
+    if (userType === 'pro' && !category) {
+      toast.error('Please select a category');
+      return;
+    }
+
+    const userId = signUp(name, userType, { lat, lon }, userType === 'pro' ? category : undefined);
+    
+    toast.success(\`Welcome, \${name}! Your ID is \${userId}\`);
+    
+    // Redirect to appropriate dashboard
+    if (userType === 'client') {
+      navigate('/client-dashboard');
+    } else {
+      navigate('/pro-dashboard');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-md"
+      >
+        <Card className="bg-white border-slate-200 shadow-2xl">
+          <CardHeader>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="flex flex-col items-center"
+            >
+              {/* Animated Logo */}
+              <motion.img 
+                src={logo} 
+                alt="DARECRAFT Logo" 
+                className="w-24 h-24 mb-4"
+                animate={{ 
+                  rotate: [0, 360]
+                }}
+                transition={{ 
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                whileHover={{ 
+                  scale: 1.1,
+                  transition: { duration: 0.3 }
+                }}
+              />
+              <CardTitle className="text-3xl text-slate-900">
+                Create Account
+              </CardTitle>
+              <CardDescription className="text-slate-600">
+                Join DARECRAFT as a client or professional
+              </CardDescription>
+            </motion.div>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <motion.div 
+                className="space-y-2"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <Label htmlFor="name" className="text-slate-900">Full Name</Label>
+                <Input
+                  id="name"
+                  placeholder="John Doe"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-slate-900"
+                  required
+                />
+              </motion.div>
+
+              <motion.div 
+                className="space-y-3"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Label className="text-slate-900">Account Type</Label>
+                <RadioGroup value={userType} onValueChange={(value) => setUserType(value as 'client' | 'pro')}>
+                  <motion.div 
+                    className="flex items-center space-x-2 border border-slate-200 rounded-lg p-3 hover:bg-slate-50 hover:border-slate-300 transition-all duration-300"
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    <RadioGroupItem value="client" id="client" className="border-slate-400" />
+                    <Label htmlFor="client" className="flex-1 cursor-pointer text-slate-900">
+                      <div className="font-medium">Client</div>
+                      <div className="text-sm text-slate-600">I need to hire professionals</div>
+                    </Label>
+                  </motion.div>
+                  <motion.div 
+                    className="flex items-center space-x-2 border border-slate-200 rounded-lg p-3 hover:bg-slate-50 hover:border-slate-300 transition-all duration-300"
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    <RadioGroupItem value="pro" id="pro" className="border-slate-400" />
+                    <Label htmlFor="pro" className="flex-1 cursor-pointer text-slate-900">
+                      <div className="font-medium">Professional</div>
+                      <div className="text-sm text-slate-600">I want to offer my services</div>
+                    </Label>
+                  </motion.div>
+                </RadioGroup>
+              </motion.div>
+
+              {userType === 'pro' && (
+                <motion.div 
+                  className="space-y-2"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                >
+                  <Label htmlFor="category" className="text-slate-900">Your Specialty</Label>
+                  <Select value={category} onValueChange={(value) => setCategory(value as Category)}>
+                    <SelectTrigger id="category" className="bg-white border-slate-300 text-slate-900">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white border-slate-200">
+                      {CATEGORIES.map((cat) => (
+                        <SelectItem key={cat} value={cat} className="text-slate-900 focus:bg-slate-100">
+                          {CATEGORY_LABELS[cat]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </motion.div>
+              )}
+
+              <motion.div 
+                className="space-y-2"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                <Label className="text-slate-900">Location (Coordinates)</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Input
+                      placeholder="Latitude (e.g., 37.77)"
+                      value={latitude}
+                      onChange={(e) => setLatitude(e.target.value)}
+                      className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-slate-900"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Input
+                      placeholder="Longitude (e.g., -122.41)"
+                      value={longitude}
+                      onChange={(e) => setLongitude(e.target.value)}
+                      className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-slate-900"
+                      required
+                    />
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Example: San Francisco is 37.77, -122.41
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <Button 
+                  type="submit" 
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white border-0 shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  Create Account
+                </Button>
+              </motion.div>
+
+              <div className="text-center text-sm text-slate-600">
+                Already have an account?{' '}
+                <Link to="/login" className="text-slate-900 hover:text-slate-700 underline font-medium">
+                  Login
+                </Link>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
+\`\`\`
+
+---
+
+### 9. src/app/pages/Login.tsx
+
+\`\`\`typescript
+import { useState } from 'react';
+import { useNavigate, Link } from 'react-router';
+import { useApp } from '../context/AppContext';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { toast } from 'sonner';
+import { motion } from 'motion/react';
+import logo from 'figma:asset/252baa504a1afb09f65f46be14eff55c3fc38833.png';
+
+export default function Login() {
+  const navigate = useNavigate();
+  const { login, users } = useApp();
+  const [userId, setUserId] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const id = parseInt(userId);
+    if (isNaN(id)) {
+      toast.error('Please enter a valid user ID');
+      return;
+    }
+
+    const success = login(id);
+    if (success) {
+      const user = users.get(id);
+      toast.success(\`Welcome back, \${user?.name}!\`);
+      
+      if (user?.type === 'client') {
+        navigate('/client-dashboard');
+      } else {
+        navigate('/pro-dashboard');
+      }
+    } else {
+      toast.error('User ID not found');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-md"
+      >
+        <Card className="bg-white border-slate-200 shadow-2xl">
+          <CardHeader>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="flex flex-col items-center"
+            >
+              {/* Animated Logo */}
+              <motion.img 
+                src={logo} 
+                alt="DARECRAFT Logo" 
+                className="w-24 h-24 mb-4"
+                animate={{ 
+                  rotate: [0, 360]
+                }}
+                transition={{ 
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                whileHover={{ 
+                  scale: 1.1,
+                  transition: { duration: 0.3 }
+                }}
+              />
+              <CardTitle className="text-3xl text-slate-900">
+                Welcome Back
+              </CardTitle>
+              <CardDescription className="text-slate-600">
+                Enter your user ID to continue
+              </CardDescription>
+            </motion.div>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <motion.div 
+                className="space-y-2"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <Label htmlFor="userId" className="text-slate-900">User ID</Label>
+                <Input
+                  id="userId"
+                  type="number"
+                  placeholder="Enter your user ID"
+                  value={userId}
+                  onChange={(e) => setUserId(e.target.value)}
+                  className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-slate-900"
+                  required
+                />
+                <p className="text-xs text-slate-500">
+                  You received your user ID when you signed up
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <Button 
+                  type="submit" 
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white border-0 shadow-lg transition-all duration-300 hover:shadow-xl"
+                >
+                  Login
+                </Button>
+              </motion.div>
+
+              <div className="text-center text-sm text-slate-600">
+                Don't have an account?{' '}
+                <Link to="/signup" className="text-slate-900 hover:text-slate-700 underline font-medium">
+                  Sign up
+                </Link>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
+\`\`\`
+
+---
+
+### 10. src/app/pages/ClientDashboard.tsx
+
+**Note:** This file is quite long. See the full code in the repository or check `/src/app/pages/ClientDashboard.tsx`
+
+Key features:
+- Post new projects with category, description, type, and location
+- View all posted projects with status (open/accepted)
+- Animated cards and transitions
+- Tabbed interface for posting and viewing jobs
+
+---
+
+### 11. src/app/pages/ProDashboard.tsx
+
+**Note:** This file is quite long. See the full code in the repository or check `/src/app/pages/ProDashboard.tsx`
+
+Key features:
+- Browse nearby projects matching professional's category
+- Accept available jobs
+- Real-time job updates (refreshes every 3 seconds)
+- Distance-based filtering (within 10 units)
+- Animated job cards
+
+---
+
+## Styling Files
+
+### src/styles/index.css
+
+\`\`\`css
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+\`\`\`
+
+### src/styles/tailwind.css
+
+\`\`\`css
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+\`\`\`
+
+### src/styles/theme.css
+
+Contains Tailwind CSS v4 theme variables for colors, spacing, and design tokens. See full file in repository.
+
+### src/styles/fonts.css
+
+Empty file - add custom fonts here if needed.
+
+---
+
+## Key Features Explained
+
+### 1. **Logo Integration**
+- DARECRAFT logo imported as: \`import logo from 'figma:asset/252baa504a1afb09f65f46be14eff55c3fc38833.png';\`
+- Continuous 360° rotation animation
+- Interactive hover effects
+- Different sizes for different pages:
+  - Home: 192px × 192px
+  - Auth pages: 96px × 96px  
+  - Dashboards: 48px × 48px
+
+### 2. **Animations**
+- Floating tool icons in background
+- Logo rotation and scaling
+- Card hover effects
+- Staggered entrance animations
+- Page transitions
+
+### 3. **Location Matching**
+- Simple distance calculation: \`Math.abs(lat1 - lat2) + Math.abs(lon1 - lon2)\`
+- Jobs shown only if within 10 units
+- Sorted by distance (nearest first)
+
+### 4. **State Management**
+- React Context API for global state
+- In-memory storage using Maps
+- Real-time updates via useEffect intervals
+
+### 5. **Routing**
+- React Router v7 with Data Mode
+- Protected routes (dashboard redirects if not logged in)
+- Clean URL structure
+
+---
+
+## How to Run
+
+1. **Install dependencies:**
+\`\`\`bash
+npm install
+\`\`\`
+
+2. **Run development server:**
+\`\`\`bash
+npm run dev
+\`\`\`
+
+3. **Build for production:**
+\`\`\`bash
+npm run build
+\`\`\`
+
+---
+
+## Usage Flow
+
+### For Clients:
+1. Sign up as "Client"
+2. Enter name and location coordinates
+3. Post projects with category, description, type, location
+4. View posted projects and their status
+5. See which professional accepted the job
+
+### For Professionals:
+1. Sign up as "Professional" 
+2. Select specialty category
+3. Enter name and location coordinates
+4. Browse nearby projects matching category
+5. Accept available jobs
+6. See job details and client information
+
+---
+
+## Tech Stack
+
+- **Framework:** React 18.3.1
+- **Language:** TypeScript
+- **Routing:** React Router 7.13.0
+- **Styling:** Tailwind CSS 4.1.12
+- **Animations:** Motion 12.23.24 (Framer Motion successor)
+- **UI Components:** Radix UI primitives
+- **Icons:** Lucide React
+- **Notifications:** Sonner
+- **Build Tool:** Vite 6.3.5
+
+---
+
+## Color Scheme
+
+- **Primary:** Slate 900 (#0f172a)
+- **Background:** White (#ffffff)
+- **Secondary Background:** Slate 50 (#f8fafc)
+- **Text:** Slate 900 / Slate 600
+- **Borders:** Slate 200 / Slate 300
+- **Accents:** Various gradients for service icons
+
+---
+
+## Animation Details
+
+- Logo rotates continuously over 20 seconds
+- Floating tools animate with 6-9 second loops
+- Cards scale on hover (1.02x - 1.1x)
+- Page elements stagger in with 0.1s delays
+- Smooth transitions using easeInOut
+
+---
+
+## Notes
+
+- **Logo Asset:** Replace \`figma:asset/252baa504a1afb09f65f46be14eff55c3fc38833.png\` with your actual logo path
+- **No Backend:** All data stored in-memory (resets on refresh)
+- **Coordinates:** Use decimal degrees format (e.g., 37.77, -122.41)
+- **Distance:** Measured in arbitrary units (not kilometers/miles)
+- **Real-time Updates:** Professional dashboard auto-refreshes every 3 seconds
+
+---
+
+## Future Enhancements
+
+- Backend integration (Supabase/Firebase)
+- Real authentication system
+- Messaging between clients and professionals
+- Job completion and rating system
+- Payment integration
+- Map visualization
+- Mobile app version
+
+---
+
+**Made with ❤️ for DARECRAFT - INNOVATE. BUILD. CONQUER.**
